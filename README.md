@@ -2,6 +2,7 @@
 
 Zero-dependency GitHub Action (`node20`) to generate print-ready commercial PDFs (`Markdown`, `HTML`, `URL`, or typed JSON templates) and `1200x630` Open Graph cards in CI/CD without Puppeteer, Chromium binaries, or Docker Gotenberg containers.
 
+- **GitHub Marketplace (Official Action):** [Onyxcine PDF & OG Image Generator](https://github.com/marketplace/actions/onyxcine-pdf-og-image-generator)
 - **Playground & API Keys (`50 free renders/mo`, no card):** [https://onyxcine.com/pdf](https://onyxcine.com/pdf)
 - **API Reference:** [https://onyxcine.com/pdf/docs](https://onyxcine.com/pdf/docs)
 - **Serverless Bundle & Latency Benchmark:** [https://onyxcine.com/pdf/benchmark](https://onyxcine.com/pdf/benchmark)
