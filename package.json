@@ -1,0 +1,19 @@
+{
+  "name": "onyxcine-pdf-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency GitHub Action to generate commercial PDFs and 1200x630 OG images via Onyxcine PDF API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/THANGHYPER/onyxcine-pdf-action.git"
+  },
+  "homepage": "https://onyxcine.com/pdf",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  }
+}

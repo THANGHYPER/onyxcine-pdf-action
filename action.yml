@@ -1,0 +1,79 @@
+name: "Onyxcine PDF & OG Image Generator"
+description: "Generate commercial PDFs (Markdown, HTML, URL, JSON templates) and 1200x630 OG cards in CI/CD without Puppeteer or Docker."
+author: "Onyxcine Studio"
+branding:
+  icon: "file-text"
+  color: "blue"
+inputs:
+  api-key:
+    description: "Onyxcine PDF API key (get 50 free monthly renders at https://onyxcine.com/pdf#api-keys)"
+    required: true
+  mode:
+    description: "Render mode: markdown, html, template, url, or og-card"
+    required: false
+    default: "markdown"
+  input-file:
+    description: "Relative workspace file path for markdown, html, or JSON template/og-card data"
+    required: false
+  content:
+    description: "Inline Markdown, HTML, or JSON string (used when input-file is omitted)"
+    required: false
+  url:
+    description: "Public HTTPS/HTTP URL to render (for mode=url or mode=og-card)"
+    required: false
+  template:
+    description: "Template ID for mode=template (invoice, receipt, ai-report, proposal, certificate) or og-card"
+    required: false
+  title:
+    description: "Optional document title (mode=markdown)"
+    required: false
+  subtitle:
+    description: "Optional document subtitle (mode=markdown)"
+    required: false
+  brand-name:
+    description: "Optional header brand name (mode=markdown)"
+    required: false
+  accent-color:
+    description: "Optional hex accent color e.g. #1558c9 (mode=markdown)"
+    required: false
+  footer-text:
+    description: "Optional footer text (mode=markdown)"
+    required: false
+  format:
+    description: "Page format for PDFs: a4 or letter"
+    required: false
+    default: "a4"
+  landscape:
+    description: "Render PDF in landscape orientation (true/false)"
+    required: false
+    default: "false"
+  image-type:
+    description: "Output image format for mode=og-card: png or webp"
+    required: false
+    default: "png"
+  output-path:
+    description: "Relative output path inside workspace"
+    required: false
+    default: "dist/onyxcine-output.pdf"
+  base-url:
+    description: "Onyxcine API base URL"
+    required: false
+    default: "https://onyxcine.com"
+  timeout-ms:
+    description: "Request timeout in milliseconds"
+    required: false
+    default: "35000"
+outputs:
+  file-path:
+    description: "Workspace-relative path of the generated PDF or OG image file"
+  bytes:
+    description: "Size of the generated file in bytes"
+  content-type:
+    description: "HTTP Content-Type returned by the render endpoint"
+  render-ms:
+    description: "Server-side render latency in milliseconds"
+  credits-remaining:
+    description: "Remaining monthly/pack credits after rendering"
+runs:
+  using: "node20"
+  main: "src/index.mjs"
